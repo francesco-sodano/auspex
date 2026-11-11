@@ -1528,6 +1528,8 @@ checks, updates the conversation state, rechecks ACTIVE status, and persists
 the turn. Only then does `_stream_answer` publish the buffered text.
 
 The request has a 180-second preparation deadline and ten-second heartbeats.
+The deadline bounds each worker wait without cancelling the response while a
+heartbeat is being sent.
 The worker is cancelled on teardown if unfinished. Error events distinguish
 timeout, changed account access, persistence failure, and generic generation
 failure without exposing an internal traceback to the browser. The request id

@@ -43,11 +43,13 @@ ARG PIP_INDEX_URL=https://pypi.org/simple
 COPY pyproject.toml README.md ./
 COPY src ./src
 
-RUN pip install --no-cache-dir --index-url "${PIP_INDEX_URL}" --prefix=/install .
+RUN python -m pip install --no-cache-dir --index-url "${PIP_INDEX_URL}" --upgrade "pip>=26.2" \
+    && python -m pip install --no-cache-dir --index-url "${PIP_INDEX_URL}" --prefix=/install .
 
 FROM python:3.12-slim AS runtime
 
-RUN useradd --create-home --uid 10001 auspex
+RUN useradd --create-home --uid 10001 auspex \
+    && python -m pip uninstall --yes pip
 WORKDIR /app
 
 COPY --from=builder /install /usr/local

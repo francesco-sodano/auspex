@@ -17,6 +17,7 @@ existing production owner signed in during a cutover.
 
 from __future__ import annotations
 
+import base64
 from unittest.mock import Mock
 
 import pytest
@@ -102,6 +103,19 @@ class TestExternalTenantTokens:
 
         with pytest.raises(HTTPException) as exc_info:
             validator.validate("token")
+
+        assert exc_info.value.status_code == 401
+
+    def test_deeply_nested_token_is_rejected_before_signature_verification(self):
+        validator = EntraTokenValidator(external_settings(entra_openid_configuration_url=""))
+        payload = b'{"iss":' + b"[" * 5000 + b"0" + b"]" * 5000 + b"}"
+        token = ".".join(
+            base64.urlsafe_b64encode(part).rstrip(b"=").decode("ascii")
+            for part in (b'{"alg":"RS256"}', payload, b"signature")
+        )
+
+        with pytest.raises(HTTPException) as exc_info:
+            validator.validate(token)
 
         assert exc_info.value.status_code == 401
 

@@ -387,7 +387,8 @@ class TestStreamFailures:
         assert error["request_id"]
         assert error["message"]
 
-    def test_slow_request_emits_keepalives_then_times_out_without_saving(self, monkeypatch):
+    @pytest.mark.parametrize(("heartbeat", "expect_keepalive"), [(0.01, True), (1.0, False)])
+    def test_slow_request_times_out_without_saving(self, monkeypatch, heartbeat, expect_keepalive):
         cancelled = []
 
         class Planner:
@@ -398,7 +399,7 @@ class TestStreamFailures:
                     cancelled.append(True)
 
         monkeypatch.setattr(conversation, "CHAT_TIMEOUT_SECONDS", 0.05)
-        monkeypatch.setattr(conversation, "CHAT_HEARTBEAT_SECONDS", 0.01)
+        monkeypatch.setattr(conversation, "CHAT_HEARTBEAT_SECONDS", heartbeat)
         repo = FakeCosmosRepository()
         client = _make_client(
             repo=repo,
@@ -410,7 +411,7 @@ class TestStreamFailures:
         )
         response = client.post("/api/chat", json={"question": "top movers"})
 
-        assert ": keep-alive\n\n" in response.text
+        assert (": keep-alive\n\n" in response.text) is expect_keepalive
         assert "event: status" in response.text
         assert "chat_timeout" in response.text
         assert "event: done" in response.text

@@ -593,9 +593,15 @@ python -m auspex serve --host 127.0.0.1 --port 8080
 ```powershell
 npm ci --prefix web
 npm run lint --prefix web
+npm test --prefix web
 npm run build --prefix web
 npm run dev --prefix web
 ```
+
+Security-sensitive frontend transitive dependencies are constrained by npm
+overrides and the committed lockfile. Regenerate the lockfile with npm when
+updating dependencies, and audit development dependencies as well as runtime
+dependencies before rebuilding the shared image.
 
 For isolated UI work only:
 
@@ -612,7 +618,9 @@ The backend development bypass must never be enabled in a deployed environment.
 python -m pytest
 python -m ruff check src tests
 npm run lint --prefix web
+npm test --prefix web
 npm run build --prefix web
+npm audit --prefix web --audit-level=high
 az bicep build --file infra\main.bicep
 az bicep lint --file infra\main.bicep
 docker build -t auspex:local .

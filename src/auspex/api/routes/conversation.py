@@ -280,12 +280,19 @@ async def _stream_answer(
             "event: status\n"
             'data: {"message":"Reading current scores, evidence, and portfolio suggestions..."}\n\n'
         )
-        async with asyncio.timeout(CHAT_TIMEOUT_SECONDS):
-            while not worker.done():
-                finished, _ = await asyncio.wait({worker}, timeout=CHAT_HEARTBEAT_SECONDS)
-                if not finished:
-                    yield ": keep-alive\n\n"
-            prepared = await worker
+        # A timeout must not cancel the response while a heartbeat is being sent.
+        loop = asyncio.get_running_loop()
+        deadline = loop.time() + CHAT_TIMEOUT_SECONDS
+        while True:
+            remaining = deadline - loop.time()
+            if remaining <= 0:
+                raise TimeoutError
+            finished, _ = await asyncio.wait({worker}, timeout=min(remaining, CHAT_HEARTBEAT_SECONDS))
+            if finished:
+                prepared = await worker
+                break
+            if loop.time() < deadline:
+                yield ": keep-alive\n\n"
 
         for chunk in prepared.chunks:
             yield _sse_event(chunk)
