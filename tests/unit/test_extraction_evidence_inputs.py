@@ -176,6 +176,12 @@ def test_generic_news_does_not_match_common_word_tickers(ticker, name):
     assert news_is_relevant(_news(f"${ticker} announces results"), security)
 
 
+def test_public_benefit_corporation_news_matches_company_name_not_common_word():
+    security = SECURITY.model_copy(update={"ticker": "ANT", "name": "Anthropic, PBC"})
+    assert news_is_relevant(_news("Anthropic expands Claude for enterprises"), security)
+    assert not news_is_relevant(_news("Ant Group reports quarterly profit"), security)
+
+
 def test_whole_filings_and_news_are_html_cleaned():
     document = _news().model_copy(update={"document_type": DocumentType.FORM_8K, "form_type": "8-K"})
     sections = document_sections(document, "<html><head><title>metadata</title></head><p>Real source.</p></html>")

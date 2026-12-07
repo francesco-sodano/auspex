@@ -634,7 +634,8 @@ not only the unchanged raw HTML hash.
 
 [relevance.py](../src/auspex/extraction/relevance.py) gates provider news by
 issuer headline matching. Common-word symbols require explicit ticker notation
-unless the actual company name matches. This is a conservative relevance
+unless the actual company name matches. Legal-form suffixes, including PBC, are
+ignored when matching company names. This is a conservative relevance
 heuristic, not semantic proof that an article exclusively concerns the issuer.
 Provider summaries are not advertised as complete licensed articles.
 

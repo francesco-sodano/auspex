@@ -33,7 +33,7 @@ Form 4 parsing, score replay, performance metrics) is single-digit minutes.
 Step 3 (bulk archive fetch) streams ``submissions.zip``/``companyfacts.zip``
 via HTTP Range requests (:mod:`auspex.providers.edgar_bulk`) rather than
 downloading either multi-GB archive in full to local ephemeral storage —
-only the 104 universe securities' CIK entries are ever transferred, and only
+only the configured universe securities' CIK entries are ever transferred, and only
 those are persisted, as raw artefacts, via ``blob_sink``.
 """
 

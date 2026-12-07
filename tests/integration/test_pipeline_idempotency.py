@@ -83,8 +83,8 @@ def test_rerunning_same_date_does_not_duplicate_rows(universe, config_bundle):
     recommendations_after_second_run = len(repos.recommendation_repo.all())
 
     # upsert-on-id semantics: re-running the same date replaces rows, it never appends
-    assert scores_after_second_run == scores_after_first_run == 104
-    assert recommendations_after_second_run == recommendations_after_first_run == 104
+    assert scores_after_second_run == scores_after_first_run == len(universe.securities)
+    assert recommendations_after_second_run == recommendations_after_first_run == len(universe.securities)
 
 
 def test_rerunning_different_dates_produces_distinct_rows(universe, config_bundle):
@@ -99,8 +99,8 @@ def test_rerunning_different_dates_produces_distinct_rows(universe, config_bundl
     ctx2 = PipelineContext(universe=universe, config=config_bundle, as_of_date=day2, user_id="owner", repos=repos)
     asyncio.run(run_nightly_pipeline(ctx2))
 
-    # 104 securities x 2 distinct dates = 208 distinct score rows, not merged
-    assert len(repos.score_repo.all()) == 104 * 2
+    # Each universe security has one distinct score row per date, not merged.
+    assert len(repos.score_repo.all()) == len(universe.securities) * 2
 
     nvda_id = universe.by_ticker()["NVDA"].id
     score_day1 = asyncio.run(repos.score_repo.get(f"{nvda_id}:{day1.isoformat()}"))

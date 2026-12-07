@@ -7,8 +7,8 @@ import re
 from auspex.models.document import Document
 from auspex.models.security import Security
 
-_AMBIGUOUS_TICKERS = frozenset({"AI", "APP", "ARM", "BE", "FORM", "META", "NOW", "ON", "ONTO", "PATH", "SNOW"})
-_COMPANY_SUFFIXES = r"\b(incorporated|inc|corporation|corp|limited|ltd|plc|holdings|holding|company|co)\b\.?"
+_AMBIGUOUS_TICKERS = frozenset({"AI", "ANT", "APP", "ARM", "BE", "FORM", "META", "NOW", "ON", "ONTO", "PATH", "SNOW"})
+_COMPANY_SUFFIXES = r"\b(incorporated|inc|corporation|corp|limited|ltd|plc|pbc|holdings|holding|company|co)\b\.?"
 
 
 def news_is_relevant(document: Document, security: Security) -> bool:

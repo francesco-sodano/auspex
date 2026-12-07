@@ -985,7 +985,7 @@ the seven scoring-bundle YAMLs plus `universe.yaml`; `load_universe` also reads
 
 | File | Key content (actual values) |
 | --- | --- |
-| `config/universe.yaml` | 104 securities: `ticker`, `cik`, `name`, `cohort`, `filer_profile`, `investable` |
+| `config/universe.yaml` | 105 securities: `ticker`, `cik`, `name`, `cohort`, `filer_profile`, `investable` |
 | `config/cohorts.yaml` | 8 cohorts under 4 super-cohorts (`semiconductors`, `ai-infrastructure`, `ai-software-and-emerging`, `digital-platforms`) |
 | `config/weights.yaml` | domestic 0.20/0.15/0.10/0.20/0.20/0.15; FPI 0.25/0.1875/0.125/0.25/0.1875; `recency_half_life_days: 90`; `roic_tax_rate: 0.21`; `winsorize_sigma: 2.5`; document authority 10-K/20-F 1.0, 10-Q 0.9, S-1 0.8, 8-K/6-K 0.7, news 0.4; `valuation_fx_pairs: [USDCHF, EURUSD]` |
 | `config/policy.yaml` | gate thresholds, three risk profiles, allocation objective limits, horizon multipliers, assertions, pipeline timings (`hard_timeout_minutes: 90`, `step_timeout_minutes: 45`, `target_minutes: 25`, crons) |

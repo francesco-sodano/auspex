@@ -50,7 +50,7 @@ logger = logging.getLogger(__name__)
 CHAT_TIMEOUT_SECONDS = 180
 CHAT_HEARTBEAT_SECONDS = 10
 AMBIGUOUS_LOWERCASE_TICKERS = frozenset(
-    {"ai", "app", "arm", "be", "form", "meta", "now", "on", "onto", "path", "snow"}
+    {"ai", "ant", "app", "arm", "be", "form", "meta", "now", "on", "onto", "path", "snow"}
 )
 
 
@@ -71,6 +71,7 @@ def _resolve_question_tickers(question: str, universe: Universe) -> list[str]:
         "ltd",
         "limited",
         "plc",
+        "pbc",
         "holdings",
         "de",
         "nv",

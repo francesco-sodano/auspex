@@ -58,13 +58,15 @@ class TestChatMountPoint:
         response = client.post("/api/chat", json={"question": "why did NVDA move?"})
         assert response.status_code == 401
 
-    def test_company_name_resolves_to_fixed_universe_ticker(self):
-        tickers = conversation._resolve_question_tickers(
-            "What do you think about Intel stock?",
-            load_universe(),
-        )
-
-        assert tickers == ["INTC"]
+    @pytest.mark.parametrize(
+        ("question", "expected"),
+        [
+            ("What do you think about Intel stock?", ["INTC"]),
+            ("What do you think about Anthropic stock?", ["ANT"]),
+        ],
+    )
+    def test_company_name_resolves_to_fixed_universe_ticker(self, question, expected):
+        assert conversation._resolve_question_tickers(question, load_universe()) == expected
 
     def test_common_company_word_does_not_false_match_without_stock_context(self):
         tickers = conversation._resolve_question_tickers(
@@ -84,6 +86,7 @@ class TestChatMountPoint:
             ("What do you think about $now?", ["NOW"]),
             ("Tell me about ticker on", ["ON"]),
             ("What do you think about ServiceNow stock?", ["NOW"]),
+            ("How are Ant Group shares doing?", []),
         ],
     )
     def test_common_words_do_not_override_the_planner_security_scope(self, question, expected):

@@ -1,4 +1,4 @@
-# Auspex fixed universe (104 securities) - arc42 5.2
+# Auspex fixed universe (105 securities) - arc42 5.2
 # Generated deterministically from SEC EDGAR company_tickers.json and the configured cohort policy.
 # filer_profile is a bootstrap HYPOTHESIS; auspex bootstrap step 2 verifies it against EDGAR formType
 # history and fails loudly on mismatch (arc42 5.2 'Filer profiles').
@@ -481,6 +481,12 @@ securities:
   - ticker: GTLB
     cik: "0001653482"
     name: "Gitlab Inc."
+    cohort: ai-software-platforms
+    filer_profile: DOMESTIC
+    investable: true
+  - ticker: ANT
+    cik: "0002130357"
+    name: "Anthropic, PBC"
     cohort: ai-software-platforms
     filer_profile: DOMESTIC
     investable: true

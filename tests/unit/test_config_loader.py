@@ -18,9 +18,9 @@ from auspex.models.enums import FilerProfile
 
 
 class TestUniverseLoading:
-    def test_universe_has_104_securities(self):
+    def test_universe_has_105_securities(self):
         universe = load_universe()
-        assert len(universe.securities) == 104
+        assert len(universe.securities) == 105
 
     def test_all_securities_investable(self):
         universe = load_universe()
@@ -61,7 +61,7 @@ class TestUniverseLoading:
             "semi-cap-equipment": 15,
             "optical-networking": 12,
             "datacenter-power-cooling": 13,
-            "ai-software-platforms": 13,
+            "ai-software-platforms": 14,
             "emerging-ai-compute": 12,
             "large-cap-digital-platforms": 12,
         }

@@ -29,7 +29,7 @@ the decision authority.
 
 ## What Auspex does
 
-- Maintains a configured research universe of 104 securities and peer cohorts.
+- Maintains a configured research universe of 105 securities and peer cohorts.
 - Ingests prices, SEC filings, XBRL/IFRS facts, Form 4 transactions and news.
 - Validates corporate actions and quarantines unjustified adjusted-price
   discontinuities before they can enter scores or performance labels.
@@ -170,6 +170,21 @@ against that projection, and only then runs its post-run assertions — one ledg
 read per user per night, in the order the effects actually occur. Both the whole
 run and each individual step are bounded by budgets taken from configuration, so
 one stalled provider or model call is cut off well inside the night's deadline.
+
+### Adding a covered company
+
+Add the issuer's SEC `company_tickers.json` title, zero-padded CIK, cohort and
+filer profile to `config/universe.yaml`, and its listing exchange to
+`config/exchanges.yaml`. Add ordinary-word tickers, such as `ANT`, to the
+ambiguous-ticker lists used by news relevance and Discussion. Deploy the same
+image to the API and both scheduled jobs.
+
+The next nightly run starts collection without replaying history. Prices and
+news cover the previous seven days; supported filings and Form 4 transactions
+in EDGAR's recent submissions are ingested. XBRL fundamentals arrive with the
+first 10-Q, 10-K or 20-F, and Main fundamentals fill when the provider has a
+company overview. A newly added issuer therefore starts with limited history
+and coverage.
 
 ### Market-data repair, derived cleanup and shadow validation
 

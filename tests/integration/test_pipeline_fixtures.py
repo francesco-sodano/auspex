@@ -56,7 +56,7 @@ def test_pipeline_produces_coherent_scores_from_seeded_evidence(universe, config
     manifest = asyncio.run(run_nightly_pipeline(ctx))
 
     assert manifest.status in (RunStatus.SUCCESS, RunStatus.DEGRADED)
-    assert manifest.scored_security_count == 104
+    assert manifest.scored_security_count == len(universe.securities)
 
     nvda_score = asyncio.run(repos.score_repo.get(f"{nvda.id}:{as_of_date.isoformat()}"))
     assert nvda_score is not None
@@ -118,4 +118,4 @@ def test_degraded_run_is_still_published_with_reasons(universe, config_bundle):
     # which should trip the "HOLD_INSUFFICIENT_DATA fraction < 30%" assertion.
     assert manifest.status == RunStatus.DEGRADED
     assert manifest.degraded_reasons  # reasons recorded, run not silently marked healthy
-    assert manifest.scored_security_count == 104  # still published despite being flagged
+    assert manifest.scored_security_count == len(universe.securities)  # still published despite being flagged

@@ -422,7 +422,7 @@ def seed_universe_prices(repos: PipelineRepos, universe, as_of_date: date) -> No
     is more than two trading sessions old, and a security with no observed bar
     at all on a day the market demonstrably traded is the limiting case of
     that. Production collects prices for the whole universe every night, so a
-    fixture that priced two names and left 102 unpriced was not a thin day — it
+    fixture that priced two names and left the rest unpriced was not a thin day — it
     was a shape production never takes. Seeding the universe keeps these tests
     exercising the scoring path rather than the exclusion path.
 
